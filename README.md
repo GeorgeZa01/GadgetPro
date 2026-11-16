@@ -1,10 +1,19 @@
-# Gadgetpro Technology website
+# Gadgetpro Technology — Website
 
-Single-page website for Gadgetpro Technology, a console and controller repair shop at 76 Main Rd, Muizenberg, Cape Town.
+Single-page website for Gadgetpro Technology, console & controller repairs at 76 Main Rd, Muizenberg, Cape Town.
 
-Everything is in `index.html` (no build step). It deploys as-is to GitHub Pages, Netlify, Vercel or any static host.
+- Self-contained `index.html` (no build step)
+- WhatsApp ordering and quote links (083 703 9219)
+- Live open/closed status in South African time
+- LocalBusiness structured data for Google
 
-## Before going live
-- Replace the "G" placeholder logo with the real logo
-- Add real product photos to the shop cards (inside the `products` array in the script)
-- Update prices and stock in the `products` array as needed
+## Deploy
+- **Vercel / Netlify:** import this repo, framework "Other", no build command, output directory `/`.
+- **GitHub Pages:** Settings → Pages → Deploy from branch → `main` / root (needs a public repo or a paid plan).
+
+## Before launch
+- Replace the "G" placeholder with the real logo
+- Add product photos
+- Point the domain (e.g. gadgetprotechnology.co.za) at the host
+
+Built by JM dev.
