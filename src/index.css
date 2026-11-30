@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Direction: a clean service-counter look. Cool paper background, deep navy "bench" bands,
+   electric blue for actions, signal yellow used sparingly for status. */
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 222 55% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 55% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 55% 11%;
+    --primary: 224 100% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 30% 94%;
+    --secondary-foreground: 222 55% 14%;
+    --muted: 220 28% 94%;
+    --muted-foreground: 220 14% 40%;
+    --accent: 44 100% 58%;
+    --accent-foreground: 222 55% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 22% 88%;
+    --input: 220 22% 86%;
+    --ring: 224 100% 56%;
+    --radius: 0.6rem;
+    --navy: 221 66% 11%;
+    --navy-2: 221 50% 17%;
+    --wa: 142 70% 45%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground antialiased; font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  h1, h2, h3, .font-display { font-family: "Chakra Petch", "Arial Narrow", sans-serif; text-wrap: balance; }
+  .font-mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+}
+
+@layer utilities {
+  .bg-navy { background-color: hsl(var(--navy)); }
+  .bg-navy-2 { background-color: hsl(var(--navy-2)); }
+  .bg-wa { background-color: hsl(var(--wa)); }
+  .text-wa { color: hsl(var(--wa)); }
+  .bench-grid {
+    background-image:
+      linear-gradient(hsl(221 40% 22% / .55) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(221 40% 22% / .55) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
