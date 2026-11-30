@@ -1,7 +1,7 @@
 import { Toaster } from "sonner";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
-import { Process, Services, Upgrade } from "@/components/site/Services";
+import { Gallery, Process, Services, Upgrade } from "@/components/site/Services";
 import { Quote } from "@/components/site/Quote";
 import { Shop } from "@/components/site/Shop";
 import { FinalCta, Visit } from "@/components/site/Visit";
@@ -28,6 +28,7 @@ export default function App() {
         <Quote />
         <Upgrade />
         <Process />
+        <Gallery />
         <Shop />
         <Visit />
         <FinalCta />
@@ -55,7 +56,7 @@ export default function App() {
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-5 py-5 pb-24 text-xs md:pb-5">
             <span>© {new Date().getFullYear()} {BUSINESS.name}</span>
-            <span>Website by JM dev</span>
+            <span>Photos: Unsplash · Website by JM dev</span>
           </div>
         </div>
       </footer>

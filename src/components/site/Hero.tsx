@@ -1,7 +1,8 @@
 import { ArrowRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { BUSINESS } from "@/data";
+import { BUSINESS, STOCK } from "@/data";
+import { Photo } from "./Photo";
 
 function JobCard() {
   return (
@@ -41,7 +42,9 @@ function JobCard() {
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-navy text-white">
-      <div className="bench-grid absolute inset-0 opacity-60" aria-hidden="true" />
+      <Photo src={STOCK.hero} eager className="absolute inset-0 h-full w-full object-cover object-[70%_center]" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,hsl(var(--navy))_0%,hsl(var(--navy)/.94)_38%,hsl(var(--navy)/.55)_100%)]" aria-hidden="true" />
+      <div className="bench-grid absolute inset-0 opacity-25" aria-hidden="true" />
       <div className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-primary/30 blur-3xl" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.15fr_.85fr] md:py-24">
         <div>

@@ -67,3 +67,19 @@ export const PRODUCTS: Product[] = [
 
 export const DEVICES = ["PS5 console", "PS5 controller", "PS4 console", "PS4 controller", "PS3", "Xbox One console", "Xbox One controller", "Xbox 360", "Laptop", "Something else"];
 export const FAULTS = ["Stick drift", "No picture / HDMI", "Won't switch on", "Software or update error", "Overheating / loud fan", "Buttons or triggers", "Charging or battery", "Something else"];
+
+/** Free stock photos (Unsplash License). Swap for real shop photos when available. */
+const U = (id: string, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+export const STOCK = {
+  hero: U("1612287230202-1ff1d85d1bdf", 1800),         // controller under neon light — Javier Martínez
+  stickDrift: U("1592840496694-26d035b52b48", 800),    // black PS4 controller — Michal Ilenda
+  hdmi: U("1640955785023-1854685dae05", 800),          // tweezers placing chip on board — Vishnu Mohanan
+  power: U("1562877773-a37120131ec4", 800),            // console with multimeter — Clint Patterson
+  software: U("1486572788966-cfd3df1f5b42", 800),      // gaming in front of TV — Glenn Carstens-Peters
+  heat: U("1517077304055-6e89abbf09b0", 800),          // motherboard close-up — Chris Ried
+  cables: U("1570155308259-f4480a5c3696", 800),        // charger — Clint Patterson
+  upgrade: U("1509198397868-475647b2a1e5", 1000),      // DualShock in palm — Nikita Kachanovsky
+  bench: U("1775519686045-cfd36ca0accc", 1200),        // hands working on electronics — Eric Stoynov
+  play: U("1493711662062-fa541adb3fc8", 1000),         // two people playing PS4 — JESHOOTS.COM
+  xbox: U("1585620385456-4759f9b5c7d9", 800),          // Xbox One controller — Jose Gil
+};
