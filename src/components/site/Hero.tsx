@@ -33,6 +33,8 @@ const WORDS = ["Stick", "drift,", "dead", "HDMI,", "no", "power?"];
 export function Hero() {
   const section = useRef<HTMLElement>(null);
   const copy = useRef<HTMLDivElement>(null);
+  const fade = useRef<HTMLDivElement>(null);
+  const inside = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [gl, setGl] = useState<"loading" | "on" | "off">("loading");
   const [inView, setInView] = useState(false);
@@ -58,9 +60,13 @@ export function Hero() {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         const r = section.current!.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, -r.top / (r.height * 0.75)));
+        const pinned = r.height > innerHeight * 1.2; // desktop: hero is pinned while the controller opens
+        const p = Math.min(1, Math.max(0, pinned ? -r.top / (r.height - innerHeight) : -r.top / (r.height * 0.75)));
         handle?.setProgress(p);
-        if (copy.current && !prefersReduced()) { copy.current.style.opacity = String(1 - p * 1.3); copy.current.style.transform = `translateY(${p * 60}px)`; }
+        // copy, job card and hint fade out together as one group
+        const f = pinned ? Math.min(1, p * 2.2) : p * 1.3;
+        if (inside.current) { const q = pinned ? Math.min(1, Math.max(0, (p - 0.45) * 3)) : 0; inside.current.style.opacity = String(q); inside.current.style.transform = `translateY(${(1 - q) * 24}px)`; }
+        if (fade.current && !prefersReduced()) { fade.current.style.opacity = String(1 - f); fade.current.style.transform = `translateY(${f * -40}px)`; }
       });
     };
     addEventListener("scroll", onScroll, { passive: true });
@@ -68,22 +74,22 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={section} id="top" className="grad-hero relative isolate flex h-svh-full flex-col overflow-hidden text-white">
+    <section ref={section} id="top" className="relative isolate bg-ink-950 text-white md:h-[190svh]">
+      <div className="grad-hero relative flex h-svh-full flex-col overflow-hidden md:sticky md:top-0 md:h-svh">
       <div className="bench-grid absolute inset-0 -z-10" aria-hidden="true" />
-      <canvas ref={canvas} aria-hidden="true"
-        className={`absolute inset-0 -z-10 h-full w-full transition-opacity duration-1000 ${gl === "on" ? "opacity-100" : "opacity-0"}`} />
       {gl === "off" && (
         <div className="absolute right-[6%] top-1/2 -z-10 hidden h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,hsl(var(--blue)/.45)_0%,hsl(var(--blue)/.2)_35%,hsl(var(--blue)/.06)_65%,transparent_100%)] md:block" aria-hidden="true" />
       )}
       <div className="scrim-hero absolute inset-0 -z-10 hidden md:block" aria-hidden="true" />
 
-      <div ref={copy} className={`mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-[42svh] pt-28 md:justify-center md:px-8 md:pb-16 md:pt-24 ${inView ? "in" : ""}`}>
+      <div ref={fade} className="flex flex-1 flex-col will-change-[opacity,transform]">
+      <div ref={copy} className={`mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-5 pb-4 pt-28 md:justify-center md:px-8 md:pb-16 md:pt-24 ${inView ? "in" : ""}`}>
         <div className="max-w-[44rem]">
           <div className="reveal flex flex-wrap items-center gap-2" data-reveal>
-            <span className="eyebrow rounded-full border border-ink bg-white/[.04] px-3 py-1.5 text-[.72rem] text-sun">Console &amp; controller repairs · Muizenberg</span>
+            <span className="eyebrow whitespace-nowrap rounded-full border border-ink bg-white/[.04] px-3 py-1.5 text-[.72rem] text-sun"><span className="hidden sm:inline">Console &amp; controller repairs</span><span className="sm:hidden">Console repairs</span> · Muizenberg</span>
             <StatusPill className="xl:hidden" />
           </div>
-          <h1 className="mt-6 text-[clamp(2.7rem,7.4vw,6rem)] font-bold leading-[.95] tracking-[-.02em]">
+          <h1 className="mt-6 text-[clamp(2.6rem,min(7vw,9svh),5.4rem)] font-bold leading-[.95] tracking-[-.02em]">
             {WORDS.map((w, i) => <span key={i} className="word mr-[.22em]" style={{ ["--d" as string]: `${0.1 + i * 0.08}s` }}>{w}</span>)}
             <br />
             <span className="word text-blue-bright" style={{ ["--d" as string]: "0.62s" }}><span className="highlight px-1 text-white [-webkit-box-decoration-break:clone]">We fix it.</span></span>
@@ -96,7 +102,7 @@ export function Hero() {
             <Btn href="#quote" variant="blue">Get my repair quote <ArrowRight className="h-4 w-4" /></Btn>
             <Btn href="#shop" variant="ghost">Shop parts &amp; prices</Btn>
           </div>
-          <dl className="reveal mt-12 grid max-w-xl grid-cols-3 gap-5 border-t border-ink pt-6" data-reveal style={{ ["--d" as string]: ".8s" }}>
+          <dl className="reveal mt-10 grid max-w-xl grid-cols-3 gap-5 border-t border-ink pt-6" data-reveal style={{ ["--d" as string]: ".8s" }}>
             <div>
               <dt className="sr-only">Google rating</dt>
               <dd className="flex items-center gap-1.5 font-display text-2xl font-bold sm:text-3xl"><CountUp to={BUSINESS.rating} /> <Star className="h-5 w-5 fill-sun text-sun" /></dd>
@@ -116,11 +122,20 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-10 right-8 hidden xl:block"><JobCard /></div>
-      <a href="#repairs" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-ink-300 transition-colors hover:text-white md:flex">
+      <div className="pointer-events-none absolute bottom-28 right-10 hidden xl:block [@media(max-height:820px)]:hidden"><JobCard /></div>
+      <a href="#repairs" className="absolute bottom-6 right-1/2 hidden translate-x-1/2 flex-col items-center gap-1 text-ink-300 transition-colors hover:text-white [@media(min-height:860px)]:md:flex">
         <span className="eyebrow text-[.68rem]">Scroll to open it up</span>
         <ChevronDown className="h-5 w-5 animate-bounce" />
       </a>
+      </div>
+      <div ref={inside} className="pointer-events-none absolute left-[max(2.5rem,calc((100vw-80rem)/2+2rem))] top-1/2 hidden max-w-[24rem] -translate-y-1/2 opacity-0 md:block" aria-hidden="true">
+        <p className="eyebrow flex items-center gap-3 text-sun"><span className="h-px w-8 bg-sun" />On the bench</p>
+        <p className="mt-4 font-display text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.02]">Opened up, the fault is usually one small part.</p>
+        <p className="mt-4 text-lg leading-relaxed text-ink-300">Worn stick modules, a loose HDMI port, a tired power supply. We find it, fit it and test it.</p>
+      </div>
+      <canvas ref={canvas} aria-hidden="true"
+        className={`-z-10 -mt-4 h-[44svh] min-h-[280px] w-full transition-opacity duration-1000 md:absolute md:inset-0 md:mt-0 md:h-full ${gl === "on" ? "opacity-100" : "opacity-0"}`} />
+      </div>
     </section>
   );
 }

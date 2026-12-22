@@ -149,8 +149,10 @@ export function mountController(canvas: HTMLCanvasElement, opts: { reduced: bool
   const resize = () => {
     const r = canvas.getBoundingClientRect(); w = Math.max(1, r.width); h = Math.max(1, r.height);
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const narrow = camera.aspect < 0.85;
-    offX = narrow ? 0 : Math.min(2.6, camera.aspect * 1.3); offY = narrow ? -1.95 : -0.1; scale = narrow ? 0.72 : 1;
+    // phones get the canvas as its own block under the copy, so centre and fit to width
+    const own = window.innerWidth < 768;
+    const visW = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z * camera.aspect;
+    offX = own ? 0 : Math.min(2.6, camera.aspect * 1.3); offY = own ? 0.1 : -0.1; scale = own ? Math.min(1, (visW * 0.8) / 5) : 1;
   };
   resize();
   const ro = new ResizeObserver(resize); ro.observe(canvas);
@@ -170,7 +172,7 @@ export function mountController(canvas: HTMLCanvasElement, opts: { reduced: bool
     const open = Math.max(intro, eased);
     pointer.x += (pointer.tx - pointer.x) * 0.05; pointer.y += (pointer.ty - pointer.y) * 0.05;
 
-    root.position.set(offX, offY + (opts.reduced ? 0 : Math.sin(t * 1.1) * 0.08), 0);
+    root.position.set(offX * (1 - eased * 0.75), offY + (opts.reduced ? 0 : Math.sin(t * 1.1) * 0.08), 0);
     root.scale.setScalar(scale * (1 - open * 0.12));
     root.rotation.set(-0.42 - open * 0.45 + pointer.y * 0.18, -0.32 + open * 0.55 + pointer.x * 0.3, 0.06 - open * 0.08);
 
