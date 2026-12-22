@@ -74,8 +74,8 @@ export function Shop() {
   const filters: (Category | "all")[] = ["all", "controller", "console", "cable", "game"];
 
   return (
-    <section id="shop" className="scroll-mt-20 py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5">
+    <section id="shop" className="on-paper bg-paper py-[clamp(72px,10vw,128px)]">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHead eyebrow="Parts & shop" title="Parts, cables & pre-owned games">
           In-store prices. Add items to your basket and send one order on WhatsApp, then collect in Muizenberg.
         </SectionHead>
@@ -83,8 +83,8 @@ export function Shop() {
         <div className="mb-7 flex flex-wrap items-center gap-2" role="toolbar" aria-label="Filter products">
           {filters.map((f) => (
             <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}
-              className={cn("rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                filter === f ? "border-foreground bg-foreground text-background" : "bg-card text-muted-foreground hover:border-foreground/40 hover:text-foreground")}>
+              className={cn("whitespace-nowrap rounded-full border px-4 py-2 text-[15px] font-medium transition-colors duration-300",
+                filter === f ? "border-ink-900 bg-ink-900 text-white" : "border-[hsl(var(--ink-900)/.14)] bg-card text-foreground hover:border-blue/60")}>
               {f === "all" ? "All" : CATEGORY_LABEL[f]}
               <span className="ml-1.5 tnum opacity-60">{f === "all" ? PRODUCTS.length : PRODUCTS.filter((p) => p.cat === f).length}</span>
             </button>
@@ -92,7 +92,7 @@ export function Shop() {
           <label className="relative w-full sm:ml-auto sm:w-64">
             <span className="sr-only">Search products</span>
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input value={q} onChange={(e) => setQ(e.target.value)} type="search" placeholder="Search e.g. HDMI, PS4, FIFA" className="h-10 bg-card pl-9" />
+            <Input value={q} onChange={(e) => setQ(e.target.value)} type="search" placeholder="Search e.g. HDMI, PS4, FIFA" className="h-11 rounded-full border-[1.5px] bg-card pl-9 text-base focus-visible:ring-4 focus-visible:ring-blue/20" />
           </label>
         </div>
 
@@ -105,14 +105,14 @@ export function Shop() {
           {list.map((p) => {
             const inB = basket[p.id];
             return (
-              <article key={p.id} className="group flex flex-col overflow-hidden rounded-xl border bg-card transition-shadow hover:shadow-lg hover:shadow-primary/5">
+              <article key={p.id} className="lift group flex flex-col overflow-hidden rounded-[18px] bg-card shadow-paper">
                 <ProductArt p={p} />
                 <div className="flex flex-1 flex-col gap-2 border-t p-4">
-                  <span className="eyebrow text-[10px] text-muted-foreground">{CATEGORY_LABEL[p.cat]}</span>
+                  <span className="eyebrow text-[.7rem] text-muted-foreground">{CATEGORY_LABEL[p.cat]}</span>
                   <h3 className="font-sans text-[15px] font-medium leading-snug">{p.name}</h3>
                   <div className="mt-auto flex items-center justify-between gap-2 pt-3">
                     <span className="tnum font-display text-xl font-bold">{rand(p.price)}{p.unit && <span className="font-sans text-xs font-normal text-muted-foreground">/m</span>}</span>
-                    <Button size="sm" variant={inB ? "secondary" : "default"} onClick={() => (inB ? setOpen(true) : add(p))}>
+                    <Button size="sm" variant={inB ? "secondary" : "default"} className="h-9 rounded-full px-4" onClick={() => (inB ? setOpen(true) : add(p))}>
                       {inB ? "In basket" : <><Plus className="h-3.5 w-3.5" /> Add</>}
                     </Button>
                   </div>
@@ -121,19 +121,19 @@ export function Shop() {
             );
           })}
         </div>
-        <p className="mt-6 text-sm text-muted-foreground">Stock moves fast. We'll confirm availability on WhatsApp before you travel.</p>
+        <p className="mt-6 text-[15px] text-muted-foreground">Stock moves fast. We'll confirm availability on WhatsApp before you travel.</p>
       </div>
 
       {count > 0 && (
         <button onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-[88px] z-30 inline-flex items-center gap-2.5 rounded-full bg-accent px-5 py-3.5 font-semibold text-accent-foreground shadow-[0_10px_30px_-8px_hsl(var(--accent)/.7)] transition-transform hover:-translate-y-0.5">
+          className="fixed bottom-5 right-[88px] z-30 inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-sun px-5 py-3.5 font-semibold text-ink-900 shadow-[0_14px_30px_-12px_hsl(var(--sun)/.8)] transition-transform hover:-translate-y-0.5">
           <ShoppingBag className="h-4 w-4" /> Basket
           <span className="tnum grid h-6 min-w-6 place-items-center rounded-full bg-foreground px-1.5 text-xs text-accent">{count}</span>
         </button>
       )}
 
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent className="flex w-full flex-col gap-0 p-0 sm:max-w-md">
+        <SheetContent className="on-paper flex w-full flex-col gap-0 p-0 sm:max-w-md">
           <SheetHeader className="border-b p-6 text-left">
             <SheetTitle className="font-display text-2xl">Your basket</SheetTitle>
             <SheetDescription>Send your order on WhatsApp and collect in Muizenberg.</SheetDescription>
@@ -163,12 +163,12 @@ export function Shop() {
             <div className="flex justify-between font-display text-xl font-bold"><span>Total</span><span className="tnum">{rand(total)}</span></div>
             <label className="sr-only" htmlFor="b-name">Your name</label>
             <Input id="b-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name (optional)" className="bg-card" />
-            <Button asChild={ids.length > 0} disabled={ids.length === 0} size="lg" className="h-12 bg-wa text-base text-white hover:bg-wa/90">
+            <Button asChild={ids.length > 0} disabled={ids.length === 0} size="lg" className="h-12 rounded-full bg-wa text-base text-white shadow-wa hover:bg-wa hover:brightness-110">
               {ids.length > 0
                 ? <a href={waLink(orderText())} target="_blank" rel="noopener"><WhatsAppIcon className="h-4 w-4" /> Send order on WhatsApp</a>
                 : <span>Send order on WhatsApp</span>}
             </Button>
-            <p className="text-xs text-muted-foreground">We'll confirm stock and a collection time. Nothing is paid online.</p>
+            <p className="text-sm text-muted-foreground">We'll confirm stock and a collection time. Nothing is paid online.</p>
           </div>
         </SheetContent>
       </Sheet>
